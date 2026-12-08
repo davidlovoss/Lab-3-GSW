@@ -1,0 +1,7 @@
+Solicitudes=1000
+Fallidas_AB=0
+HTTP_no_2xx=0
+Media_AB_ms=24.637
+RPS=4058.92
+Curl_ms=5.40
+Error_pct=100.00

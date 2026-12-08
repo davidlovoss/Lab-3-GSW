@@ -1,0 +1,24 @@
+name: speedrunners-lab
+x-backend: &backend
+  build: ./backends
+  environment:
+    DELAY_MS: 500
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+    interval: 5s
+    timeout: 3s
+    retries: 6
+services:
+  backend1: *backend
+  backend2: *backend
+  nginx:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:18180:80"]
+    volumes:
+      - ./nginx/base.conf:/etc/nginx/base.conf:ro
+    depends_on:
+      backend1: {condition: service_healthy}
+      backend2: {condition: service_healthy}
+  benchmark:
+    image: httpd:2.4-alpine
+    profiles: ["pruebas"]
